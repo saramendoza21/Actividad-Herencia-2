@@ -1,0 +1,18 @@
+Investigación: La Herencia en Programación Orientada a Objetos
+La herencia es uno de los tres pilares fundamentales de la Programación Orientada a Objetos (POO)
+. Permite la creación de una clase nueva (clase derivada o subclase) a partir de una clase ya existente (clase base o superclase)
+. La clase derivada hereda automáticamente todos los campos, propiedades y métodos de la clase base, y puede personalizarse añadiendo nuevos miembros o modificando los heredados para adaptarlos a una funcionalidad específica.
+
+Conceptualmente, la herencia se define como una relación de generalización del tipo "es un"
+. Por ejemplo, un "Estudiante" es una "Persona".
+
+Formas de herencia existentes:
+Herencia Simple: Una clase derivada hereda de una única clase base. Es la forma más común y directa de reutilizar código.
+
+Herencia Jerárquica: Varias clases derivadas heredan de una misma clase base. Por ejemplo, de la clase Persona pueden derivar Estudiante, Profesor y Trabajador
+
+Herencia Multinivel: Se produce cuando una clase derivada actúa a su vez como clase base para otra clase (ej. Vehículo -> Coche -> CocheDeportivo).
+
+Herencia Múltiple: Una clase hereda de más de una clase base. Es importante notar que C# no admite la herencia múltiple de clases para evitar conflictos de ambigüedad, aunque permite que una clase implemente múltiples interfaces.
+
+Herencia con Clases Abstractas: Se utiliza la palabra clave abstract para definir clases que no permiten crear instancias directas y solo sirven como base para ser heredadas, obligando a las clases derivadas a implementar ciertos métodos.

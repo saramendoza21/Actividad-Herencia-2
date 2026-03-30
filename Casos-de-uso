@@ -1,0 +1,78 @@
+//1. Caso de uso: Identidad y datos básicos (Herencia Simple): Representa la relación clásica de generalización entre una persona y un estudiante
+.
+public class Persona 
+{
+    public string Nombre { get; set; }
+    public void Saludar() => Console.WriteLine($"Hola, soy {Nombre}");
+}
+
+// Estudiante hereda de Persona
+public class Estudiante : Persona 
+{
+    public string Matricula { get; set; }
+}
+
+//2. Caso de uso: Jerarquía de empleados (herencia jerárquica): Varias clases especializadas comparten una base común de salarios
+.
+public class Empleado 
+{
+    public double Salario { get; set; }
+    public virtual void CalcularBono() => Console.WriteLine("Bono estándar");
+}
+
+public class Gerente : Empleado 
+{
+    // Sobrescritura del método para personalizar el bono [3]
+    public override void CalcularBono() => Console.WriteLine("Bono de Gerente: 20%");
+}
+
+public class Vendedor : Empleado 
+{
+    public override void CalcularBono() => Console.WriteLine("Bono de Vendedor: Comisiones");
+}
+
+
+//3. Caso de uso: Figuras geométricas (clases abstractas): Utiliza la clase base como un molde que no puede ser instanciado por sí mismo
+.
+public abstract class Figura 
+{
+    // Método que debe ser implementado obligatoriamente por los hijos [2]
+    public abstract double CalcularArea();
+}
+
+public class Circulo : Figura 
+{
+    public double Radio { get; set; }
+    public override double CalcularArea() => Math.PI * Radio * Radio;
+}
+
+
+//4. Caso de uso: Vehículos (herencia multinivel: Muestra cómo las características se van especializando a través de varios niveles.
+public class Vehiculo 
+{
+    public string Marca { get; set; }
+}
+
+public class Coche : Vehiculo 
+{
+    public int NumeroPuertas { get; set; }
+}
+
+public class CocheElectrico : Coche 
+{
+    public int CapacidadBateria { get; set; }
+}
+
+
+//5. Caso de uso: Seguridad y restricción (clases selladas): Representa el final de una jerarquía donde no se permite heredar más allá de esta clase
+.
+public class SistemaSeguridad 
+{
+    public virtual void Acceder() => Console.WriteLine("Acceso general");
+}
+
+// La palabra 'sealed' impide que esta clase sea usada como base [2]
+public sealed class AccesoAdministrador : SistemaSeguridad 
+{
+    public override void Acceder() => Console.WriteLine("Acceso Total de Admin");
+}
